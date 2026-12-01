@@ -285,10 +285,10 @@ footer{
     border-color:#dfdbd0
 }
 .modal-content,.package-modal-content{
-    border-radius:6px
+    border-radius:20px
 }
 .modal-close{
-    border-radius:5px
+    border-radius:10px
 }
 @media(max-width:767px){
     .hero-photo{width:100%;border-radius:0 0 0 75px;clip-path:none}
