@@ -25,8 +25,16 @@ const packages = {
   }
 };
 
+const destinationStories = {
+  bali: 'Bali adalah perpaduan harmonis antara panorama alam tropis yang memukau dan warisan budaya yang hidup dalam keseharian masyarakatnya. Dijuluki sebagai Pulau Dewata, keindahan Bali tidak hanya terletak pada bentang alamnya yang beragam, tetapi juga pada suasana spiritual dan keramahan penduduk lokal yang membuat setiap sudutnya terasa istimewa.',
+  raja: 'Raja Ampat adalah gugusan kepulauan tropis di ujung barat Papua yang dijuluki sebagai surga terakhir di bumi karena keindahan gugusan pulau karst dan kekayaan bawah lautnya yang mendunia. Wilayah ini terdiri dari empat pulau utama—Waigeo, Batanta, Salawati, dan Misool—yang dikelilingi lebih dari 1.500 pulau kecil dengan perairan jernih berwarna biru kehijauan.',
+  bromo: 'Gunung Bromo adalah keajaiban alam vulkanik di Jawa Timur yang menawarkan lanskap dramatis berupa hamparan lautan pasir luas, kawah aktif yang mengepul, serta panorama matahari terbit di atas lautan awan. Berada di kawasan Taman Nasional Bromo Tengger Semeru, keindahan tempat ini terasa magis karena memadukan pemandangan pegunungan yang kontras dengan tradisi spiritual masyarakat Tengger.',
+  bajo: 'Labuan Bajo adalah gerbang utama menuju keajaiban alam di ujung barat Pulau Flores, Nusa Tenggara Timur, yang memadukan panorama perbukitan eksotis, laut biru jernih, dan habitat satwa purba komodo. Dahulu merupakan desa nelayan yang tenang, kini Labuan Bajo dikenal luas sebagai destinasi bahari kelas dunia tempat gugusan pulau kering nan dramatis bertemu dengan kekayaan bawah laut yang memukau.'
+};
+
 const modalElement = document.querySelector('#package-modal');
 const packageModal = new bootstrap.Modal(modalElement);
+const newsModal = new bootstrap.Modal(document.querySelector('#news-modal'));
 const toastElement = document.querySelector('#site-toast');
 const siteToast = new bootstrap.Toast(toastElement, { delay: 3800 });
 let selectedPackage = '';
@@ -56,6 +64,17 @@ function openPackage(key) {
   packageModal.show();
 }
 
+function openStory(key) {
+  const item = packages[key];
+  if (!item || !destinationStories[key]) return;
+  document.querySelector('#news-modal-image').src = item.image;
+  document.querySelector('#news-modal-image').alt = item.title;
+  document.querySelector('#news-modal-location').textContent = item.location.replace(/\s·\s.*$/, '');
+  document.querySelector('#news-modal-title').textContent = item.title;
+  document.querySelector('#news-modal-description').textContent = destinationStories[key];
+  newsModal.show();
+}
+
 document.querySelectorAll('.detail-button').forEach((button) => {
   button.addEventListener('click', () => openPackage(button.dataset.package));
 });
@@ -65,7 +84,6 @@ document.querySelector('#modal-book').addEventListener('click', () => {
   if (!item) return;
   const bookingSelect = document.querySelector('#booking-package');
   bookingSelect.value = item.title;
-  document.querySelector('#booking-location').value = item.title;
   packageModal.hide();
   document.querySelector('#booking-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
   document.querySelector('#booking-name').focus({ preventScroll: true });
@@ -89,6 +107,13 @@ document.querySelector('.search-button').addEventListener('click', (event) => {
 const destinationCards = [...document.querySelectorAll('.destination-card')];
 const destinationGrid = document.querySelector('#destination-grid');
 const destinationIndicators = [...document.querySelectorAll('[data-destination-slide]')];
+
+destinationGrid.addEventListener('click', (event) => {
+  const trigger = event.target.closest('[data-story]');
+  if (!trigger) return;
+  event.preventDefault();
+  openStory(trigger.dataset.story);
+});
 
 destinationIndicators.forEach((indicator) => {
   indicator.addEventListener('click', () => {
@@ -117,7 +142,7 @@ document.querySelector('#booking-form').addEventListener('submit', (event) => {
   const guestName = document.querySelector('#booking-name').value.trim();
   const packageName = document.querySelector('#booking-package').value;
   const travelDate = new Date(`${document.querySelector('#booking-date').value}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-  const location = document.querySelector('#booking-location').value;
+  const location = packageName;
   const guests = document.querySelector('#booking-guests').value;
   document.querySelector('#booking-feedback').textContent = `Terima kasih, ${guestName}. Permintaan ${packageName} ke ${location} pada ${travelDate} untuk ${guests} orang berhasil disimulasikan.`;
   showToast('Permintaan pemesanan berhasil disimulasikan. Tim kami akan menghubungi kamu.');
