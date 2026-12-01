@@ -65,10 +65,11 @@ document.querySelector('#modal-book').addEventListener('click', () => {
   if (!item) return;
   const bookingSelect = document.querySelector('#booking-package');
   bookingSelect.value = item.title;
+  document.querySelector('#booking-location').value = item.title;
   packageModal.hide();
   document.querySelector('#booking-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
   document.querySelector('#booking-name').focus({ preventScroll: true });
-  showToast(`${item.title} dipilih. Lengkapi nama untuk mengirim simulasi pemesanan.`);
+  showToast(`${item.title} dipilih. Lengkapi detail perjalanan untuk mengirim simulasi pemesanan.`);
 });
 
 document.querySelector('.search-button').addEventListener('click', (event) => {
@@ -115,7 +116,10 @@ document.querySelector('#booking-form').addEventListener('submit', (event) => {
   if (!form.reportValidity()) return;
   const guestName = document.querySelector('#booking-name').value.trim();
   const packageName = document.querySelector('#booking-package').value;
-  document.querySelector('#booking-feedback').textContent = `Terima kasih, ${guestName}. Permintaan untuk ${packageName} berhasil disimulasikan.`;
+  const travelDate = new Date(`${document.querySelector('#booking-date').value}T00:00:00`).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  const location = document.querySelector('#booking-location').value;
+  const guests = document.querySelector('#booking-guests').value;
+  document.querySelector('#booking-feedback').textContent = `Terima kasih, ${guestName}. Permintaan ${packageName} ke ${location} pada ${travelDate} untuk ${guests} orang berhasil disimulasikan.`;
   showToast('Permintaan pemesanan berhasil disimulasikan. Tim kami akan menghubungi kamu.');
   form.reset();
 });
