@@ -1,3 +1,4 @@
+// ===== DATA PAKET WISATA =====
 const packages = {
   bali: {
     title: 'Bali', location: 'BALI · 3 HARI 2 MALAM', duration: '3 Hari 2 Malam', price: 'Rp2.450.000',
@@ -25,6 +26,7 @@ const packages = {
   }
 };
 
+// ===== CERITA DESTINASI =====
 const destinationStories = {
   bali: 'Bali adalah perpaduan harmonis antara panorama alam tropis yang memukau dan warisan budaya yang hidup dalam keseharian masyarakatnya. Dijuluki sebagai Pulau Dewata, keindahan Bali tidak hanya terletak pada bentang alamnya yang beragam, tetapi juga pada suasana spiritual dan keramahan penduduk lokal yang membuat setiap sudutnya terasa istimewa.',
   raja: 'Raja Ampat adalah gugusan kepulauan tropis di ujung barat Papua yang dijuluki sebagai surga terakhir di bumi karena keindahan gugusan pulau karst dan kekayaan bawah lautnya yang mendunia. Wilayah ini terdiri dari empat pulau utama—Waigeo, Batanta, Salawati, dan Misool—yang dikelilingi lebih dari 1.500 pulau kecil dengan perairan jernih berwarna biru kehijauan.',
@@ -32,6 +34,7 @@ const destinationStories = {
   bajo: 'Labuan Bajo adalah gerbang utama menuju keajaiban alam di ujung barat Pulau Flores, Nusa Tenggara Timur, yang memadukan panorama perbukitan eksotis, laut biru jernih, dan habitat satwa purba komodo. Dahulu merupakan desa nelayan yang tenang, kini Labuan Bajo dikenal luas sebagai destinasi bahari kelas dunia tempat gugusan pulau kering nan dramatis bertemu dengan kekayaan bawah laut yang memukau.'
 };
 
+// ===== JENDELA DETAIL DAN PESAN =====
 const modalElement = document.querySelector('#package-modal');
 const packageModal = new bootstrap.Modal(modalElement);
 const newsModal = new bootstrap.Modal(document.querySelector('#news-modal'));
@@ -75,6 +78,7 @@ function openStory(key) {
   newsModal.show();
 }
 
+// ===== TOMBOL DETAIL PAKET DAN CERITA DESTINASI =====
 document.querySelectorAll('.detail-button').forEach((button) => {
   button.addEventListener('click', () => openPackage(button.dataset.package));
 });
@@ -85,11 +89,13 @@ document.querySelector('#modal-book').addEventListener('click', () => {
   const bookingSelect = document.querySelector('#booking-package');
   bookingSelect.value = item.title;
   packageModal.hide();
-  document.querySelector('#booking-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  // ===== FORMULIR PEMESANAN =====
+document.querySelector('#booking-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
   document.querySelector('#booking-name').focus({ preventScroll: true });
   showToast(`${item.title} dipilih. Lengkapi detail perjalanan untuk mengirim simulasi pemesanan.`);
 });
 
+// ===== TOMBOL PENCARIAN PERJALANAN =====
 document.querySelector('.search-button').addEventListener('click', (event) => {
   event.preventDefault();
   const destination = document.querySelector('#destination-select').value;
@@ -104,6 +110,7 @@ document.querySelector('.search-button').addEventListener('click', (event) => {
   }
 });
 
+// ===== PILIHAN URUTAN DESTINASI =====
 const destinationCards = [...document.querySelectorAll('.destination-card')];
 const destinationGrid = document.querySelector('#destination-grid');
 const destinationIndicators = [...document.querySelectorAll('[data-destination-slide]')];
@@ -135,6 +142,7 @@ destinationIndicators.forEach((indicator) => {
   });
 });
 
+// ===== FORMULIR PEMESANAN =====
 document.querySelector('#booking-form').addEventListener('submit', (event) => {
   event.preventDefault();
   const form = event.currentTarget;
@@ -149,6 +157,7 @@ document.querySelector('#booking-form').addEventListener('submit', (event) => {
   form.reset();
 });
 
+// ===== PEMERIKSAAN FORMULIR KONTAK =====
 const contactForm = document.querySelector('#contact-form');
 const contactFields = [
   { input: document.querySelector('#contact-name'), message: 'Nama lengkap wajib diisi.' },
@@ -189,6 +198,7 @@ contactForm.addEventListener('submit', (event) => {
   contactForm.reset();
 });
 
+// ===== GALERI FOTO BERGERAK =====
 const galleryTrack = document.querySelector('#galleryTrack');
 const galleryNext = document.querySelector('.gallery-next');
 const galleryPrev = document.querySelector('.gallery-prev');
@@ -220,6 +230,7 @@ if (galleryTrack) {
 }
 
 
+// ===== TOMBOL KEMBALI KE ATAS =====
 const backToTopButton = document.querySelector('.back-to-top');
 if (backToTopButton) {
   const updateBackToTopVisibility = () => {
