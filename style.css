@@ -221,7 +221,7 @@ body{
     border-radius:10px
 }
 .photo-stamp{
-    background:lightblue;border-radius:5px;width:80px;height:80px;transform:rotate(3deg);box-shadow:none
+    background:green;border-radius:5px;width:80px;height:80px;transform:rotate(3deg);box-shadow:none
 }
 .about-copy h2,.section-heading h2,.experience h2,.booking-inner h2,.contact-copy h2{
     letter-spacing:-.25px
