@@ -218,3 +218,16 @@ if (galleryTrack) {
     window.setInterval(slideNext, 4500);
   }
 }
+
+
+const backToTopButton = document.querySelector('.back-to-top');
+if (backToTopButton) {
+  const updateBackToTopVisibility = () => {
+    backToTopButton.classList.toggle('is-visible', window.scrollY > 400);
+  };
+  window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+  updateBackToTopVisibility();
+  backToTopButton.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
