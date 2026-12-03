@@ -96,9 +96,9 @@ document.querySelector('#booking-form').scrollIntoView({ behavior: 'smooth', blo
 });
 
 // ===== TOMBOL PENCARIAN PERJALANAN =====
-document.querySelector('.search-button').addEventListener('click', (event) => {
+document.querySelector('.search-button')?.addEventListener('click', (event) => {
   event.preventDefault();
-  const destination = document.querySelector('#destination-select').value;
+  const destination = document.querySelector('#destination-select')?.value;
   const matchingKey = { Bali: 'bali', Bromo: 'bromo', 'Raja Ampat': 'raja', 'Labuan Bajo': 'bajo' }[destination];
   document.querySelector('#packages').scrollIntoView({ behavior: 'smooth' });
   if (matchingKey) {
