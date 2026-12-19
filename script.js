@@ -242,3 +242,9 @@ if (backToTopButton) {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 }
+
+// ===== NOMOR TELEPON: HANYA ANGKA =====
+const bookingPhone = document.querySelector('#booking-phone');
+bookingPhone?.addEventListener('input', () => {
+  bookingPhone.value = bookingPhone.value.replace(/[^0-9]/g, '');
+});
