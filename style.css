@@ -1022,17 +1022,16 @@ footer{
 }
 
 main > section {
-  border: 1px solid #dce3ec;
+  border: 0;
   border-radius: 18px;
 }
 
 main > .hero {
-  border-color: #dce3ec;
   border-radius: 0 0 22px 22px;
 }
 
 main > .search-panel {
-  border: 1px solid #dce3ec;
+  border: 0;
   border-radius: 18px;
 }
 
