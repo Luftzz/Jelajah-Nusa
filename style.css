@@ -1162,3 +1162,20 @@ main > .contact-section {
 
 .site-header .brand { gap:9px; font-size:17px; line-height:1; letter-spacing:-.7px; }
 .site-header .brand small { display:block; margin-top:5px; color:#d1dfeb; font-size:8px; letter-spacing:.3px; font-weight:600; }
+
+/* ===== TOTAL HARGA PEMESANAN ===== */
+.booking-total {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 12px 14px;
+  margin-top: 8px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #eaf2ff, #e4f5eb);
+  color: #243b53;
+}
+.booking-total span { font-size: 14px; font-weight: 600; }
+.booking-total strong { font-size: 18px; color: #1e40af; }
+.booking-total small { grid-column: 1 / -1; font-size: 12px; color: #526477; }
